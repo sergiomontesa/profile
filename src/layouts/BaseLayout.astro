@@ -5,8 +5,8 @@ interface Props {
 }
 
 const {
-  title = "Tu Nombre — Perfil personal",
-  description = "Un pequeño espacio para contar quién eres, qué haces y qué te inspira.",
+  title = "Sergio Montesa — Desarrollador Java & Jakarta EE 10",
+  description = "Perfil profesional de Sergio Montesa. Desarrollador Java experimentado especializado en Jakarta EE 10, migraciones Java EE 8 y desarrollo front-end con Vue.js 3 y TypeScript.",
 } = Astro.props;
 ---
 
@@ -16,8 +16,20 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f2eb" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@sergiomontesa" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
   </head>
   <body>
@@ -28,20 +40,32 @@ const {
 <style is:global>
   :root {
     color-scheme: light;
-    --ink: #20241f;
-    --muted: #696d64;
-    --paper: #f5f2eb;
-    --line: #dedbd1;
-    --orange: #f2613a;
-    --lime: #d3ef76;
-    --lavender: #d8c8f2;
-    font-family:
-      "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", sans-serif;
+    --ink: #141816;
+    --ink-soft: #2e3430;
+    --muted: #5a605b;
+    --paper: #f6f4ef;
+    --surface: #ffffff;
+    --surface-alt: #edeae1;
+    --line: #dcd8cd;
+    --accent: #e0532c;
+    --accent-soft: #fbe8e2;
+    --forest: #244c3c;
+    --forest-soft: #e3ece7;
+    --lime: #d8ef7c;
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-sans);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   *,
@@ -55,6 +79,7 @@ const {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
+    line-height: 1.6;
   }
 
   a {
@@ -67,18 +92,27 @@ const {
   }
 
   :focus-visible {
-    outline: 3px solid var(--orange);
-    outline-offset: 4px;
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-150%);
+    transition: transform 160ms ease;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
   }
 </style>

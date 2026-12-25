@@ -3,733 +3,1087 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const year = new Date().getFullYear();
 
-const interests = [
-  { number: "01", name: "Ideas", note: "Siempre haciendo preguntas", color: "lime" },
-  { number: "02", name: "Diseño", note: "Dando forma a lo que imagino", color: "lavender" },
-  { number: "03", name: "Personas", note: "Lo mejor pasa en compañía", color: "orange" },
+const specialties = [
+  {
+    number: "01",
+    tag: "Back-end Enterprise",
+    title: "Jakarta EE 10",
+    description:
+      "Diseño y desarrollo de servicios robustos y mantenibles sobre el estándar Jakarta EE 10: Servlets, EJB, JPA, JAX-RS y CDI, desplegados en WildFly, Payara y GlassFish.",
+    tone: "forest",
+  },
+  {
+    number: "02",
+    tag: "Modernización",
+    title: "Java EE 8 → Jakarta EE 10",
+    description:
+      "Migración progresiva de aplicaciones empresariales desde Java EE 8 hacia Jakarta EE 10, asegurando compatibilidad, limpieza arquitectónica y cobertura de pruebas con JUnit 5.",
+    tone: "accent",
+  },
+  {
+    number: "03",
+    tag: "Front-end Reactivo",
+    title: "Vue.js 3 & TypeScript",
+    description:
+      "Construcción de interfaces web modernas y responsivas con Composition API, Pinia, Vue Router, TanStack Query, Axios y Tailwind CSS 4.",
+    tone: "lime",
+  },
+];
+
+const backendStack = [
+  "Java",
+  "Jakarta EE 10",
+  "JAX-RS",
+  "JPA / Hibernate",
+  "CDI & EJB",
+  "Servlets",
+  "JUnit 5",
+  "OpenAPI / Swagger",
+  "WildFly · Payara · GlassFish",
+];
+
+const frontendStack = [
+  "Vue.js 3 (Composition API)",
+  "TypeScript",
+  "Pinia",
+  "Vue Router",
+  "TanStack Query",
+  "Axios",
+  "Tailwind CSS 4",
+  "Vite · pnpm",
+  "oxlint · oxfmt",
+];
+
+const principles = [
+  {
+    code: "P-01",
+    title: "Estándares antes que modas",
+    detail:
+      "Apuesta firme por especificaciones abiertas y portables como Jakarta EE 10 frente a dependencias innecesarias.",
+  },
+  {
+    code: "P-02",
+    title: "Arquitectura con propósito",
+    detail:
+      "Aplicación práctica de patrones empresariales (DAO, DTO, Factory, Singleton) priorizando claridad, rendimiento y mantenibilidad.",
+  },
+  {
+    code: "P-03",
+    title: "Contratos claros y documentados",
+    detail:
+      "APIs REST bien definidas con OpenAPI/Swagger v3 y código autodocumentado pensado para equipos.",
+  },
+  {
+    code: "P-04",
+    title: "Experiencia cuidada en cada pantalla",
+    detail:
+      "Interfaces accesibles y responsivas, pensadas tanto para escritorio como para dispositivos móviles.",
+  },
 ];
 ---
 
 <BaseLayout>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
   <div class="page-wrap">
     <header class="topbar">
-      <a class="monogram" href="#inicio" aria-label="Tu Nombre, inicio">tn<span>.</span></a>
-      <p class="top-note"><span class="status-dot"></span> Un rincón en internet</p>
+      <a class="monogram" href="#inicio" aria-label="Sergio Montesa, volver al inicio">
+        sm<span>.</span>
+      </a>
+
+      <p class="top-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Java · Jakarta EE 10 · Vue.js 3</span>
+      </p>
+
       <nav aria-label="Navegación principal">
-        <a href="#sobre-mi">Sobre mí</a>
-        <a class="nav-link" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+        <a href="#especialidad">Especialidad</a>
+        <a href="#stack">Stack</a>
+        <a class="nav-cta" href="#contacto">
+          <span>Contacto</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </nav>
     </header>
 
     <main id="inicio">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="contenido">
         <div class="hero-copy">
-          <p class="eyebrow"><span>¡Hola!</span> Qué bueno que llegaste</p>
-          <h1 id="hero-title">Soy<br /><span class="name">Tu Nombre</span><span class="period">.</span></h1>
-          <div class="hero-bottom">
-            <p class="intro">
-              [Tu profesión o lo que te apasiona.] Me gusta crear, explorar ideas
-              y encontrar belleza en los detalles de cada día.
-            </p>
-            <a class="round-link" href="#sobre-mi" aria-label="Bajar para conocerme">
-              <span aria-hidden="true">↓</span>
+          <p class="eyebrow reveal" style="--delay: 0ms">
+            <span class="eyebrow-badge">00</span>
+            <span>Ingeniería de Software</span>
+          </p>
+
+          <h1 id="contenido" tabindex="-1" class="reveal" style="--delay: 80ms">
+            Sergio<br />
+            <span class="serif-italic">Montesa</span><span class="period">.</span>
+          </h1>
+
+          <p class="hero-lead reveal" style="--delay: 160ms">
+            Desarrollador <strong>Java</strong> senior especializado en{" "}
+            <strong>Jakarta EE 10</strong> y modernización de sistemas empresariales,
+            combinando back-ends sólidos con front-ends en{" "}
+            <strong>Vue.js 3 y TypeScript</strong>.
+          </p>
+
+          <div class="hero-actions reveal" style="--delay: 240ms">
+            <a
+              class="btn-primary"
+              href="https://es.linkedin.com/in/sergiomontesa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Perfil en LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="btn-secondary"
+              href="https://x.com/sergiomontesa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>@sergiomontesa en X</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
-        <div class="artwork" aria-label="Ilustración abstracta en colores cálidos" role="img">
-          <div class="artwork-grain"></div>
-          <span class="art-label">un poco<br />de mí</span>
-          <div class="sun"></div>
-          <div class="arch">
-            <div class="arch-inner"></div>
+        <aside class="blueprint-card reveal" style="--delay: 180ms" aria-label="Resumen técnico de arquitectura">
+          <div class="blueprint-grid" aria-hidden="true"></div>
+          <div class="blueprint-header">
+            <span class="mono-tag">ARCH // STACK-01</span>
+            <span class="mono-tag muted">ES · UTC+1</span>
           </div>
-          <div class="flower" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><i></i>
+
+          <div class="blueprint-layers">
+            <div class="layer-box">
+              <span class="layer-label">Capa de Presentación</span>
+              <strong>Vue.js 3 · TypeScript · Pinia</strong>
+              <span class="layer-meta">Composition API · TanStack Query · Tailwind 4</span>
+            </div>
+
+            <div class="layer-connector" aria-hidden="true">
+              <span></span>
+              <em>REST / OpenAPI v3</em>
+              <span></span>
+            </div>
+
+            <div class="layer-box highlight">
+              <span class="layer-label">Núcleo Empresarial</span>
+              <strong>Jakarta EE 10 · Java</strong>
+              <span class="layer-meta">JAX-RS · CDI · JPA · EJB · JUnit 5</span>
+            </div>
+
+            <div class="layer-connector" aria-hidden="true">
+              <span></span>
+              <em>Contenedores EE</em>
+              <span></span>
+            </div>
+
+            <div class="layer-box compact">
+              <span class="layer-label">Servidores de Aplicaciones</span>
+              <strong>WildFly · Payara · GlassFish</strong>
+            </div>
           </div>
-          <span class="art-index">fig. 01 — hoy</span>
-          <span class="sparkle sparkle-one" aria-hidden="true">✳</span>
-          <span class="sparkle sparkle-two" aria-hidden="true">✳</span>
+
+          <div class="blueprint-footer">
+            <span>JAVA EE 8 → JAKARTA EE 10</span>
+            <span>SIN SPRING</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="especialidad" aria-labelledby="title-especialidad">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-badge">01</span>
+            <span>Especialidad</span>
+          </p>
+          <h2 id="title-especialidad">
+            Arquitectura sólida,<br />
+            interfaces <span class="serif-italic">claras.</span>
+          </h2>
         </div>
 
-        <div class="hero-caption">
-          <span>PERSONA, CURIOSA POR NATURALEZA</span>
-          <span>DESLIZA PARA DESCUBRIR <span aria-hidden="true">↓</span></span>
+        <div class="specialties-grid">
+          {
+            specialties.map((item) => (
+              <article class={`spec-card tone-${item.tone}`}>
+                <div class="spec-top">
+                  <span class="spec-num">{item.number}</span>
+                  <span class="spec-tag">{item.tag}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))
+          }
         </div>
       </section>
 
-      <section class="about" id="sobre-mi" aria-labelledby="about-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span>01</span> Un poco más</p>
-          <h2 id="about-title">Lo que me<br />hace ser <em>yo.</em></h2>
+      <section class="section" id="stack" aria-labelledby="title-stack">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-badge">02</span>
+              <span>Ecosistema Técnico</span>
+            </p>
+            <h2 id="title-stack">
+              Herramientas<br />
+              del <span class="serif-italic">día a día.</span>
+            </h2>
+          </div>
+          <p class="section-intro">
+            Una pila tecnológica enfocada en estándares maduros de servidor y
+            herramientas ágiles de desarrollo web moderno.
+          </p>
         </div>
-        <div class="about-content">
-          <p class="about-lede">
-            Creo que las mejores cosas nacen de la curiosidad y de prestar atención.
-          </p>
-          <p class="about-copy">
-            Aquí puedes contar tu historia con tus propias palabras: qué haces,
-            qué te mueve y qué te gustaría hacer después. No hace falta tenerlo
-            todo resuelto; basta con empezar por lo que te importa.
-          </p>
-          <div class="interests" aria-label="Cosas que me gustan">
-            {interests.map((interest) => (
-              <div class={`interest ${interest.color}`}>
-                <span class="interest-number">{interest.number}</span>
-                <span class="interest-name">{interest.name}</span>
-                <span class="interest-note">{interest.note}</span>
-                <span class="interest-arrow" aria-hidden="true">↗</span>
-              </div>
-            ))}
+
+        <div class="stack-columns">
+          <div class="stack-panel">
+            <div class="stack-panel-head">
+              <h3>Back-end &amp; Estándar Java</h3>
+              <span class="mono-tag">CORE</span>
+            </div>
+            <ul class="pill-list">
+              {backendStack.map((tech) => <li>{tech}</li>)}
+            </ul>
+          </div>
+
+          <div class="stack-panel">
+            <div class="stack-panel-head">
+              <h3>Front-end &amp; Tooling</h3>
+              <span class="mono-tag">WEB</span>
+            </div>
+            <ul class="pill-list">
+              {frontendStack.map((tech) => <li>{tech}</li>)}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section class="contact" id="contacto" aria-labelledby="contact-title">
-        <div class="contact-orbit" aria-hidden="true">✳</div>
-        <div class="contact-copy">
-          <p class="eyebrow"><span>02</span> El siguiente paso</p>
-          <h2 id="contact-title">¿Tomamos<br />un <em>café?</em></h2>
-          <p>Una idea, una pregunta o simplemente un hola. Mi bandeja está abierta.</p>
+      <section class="section" id="principios" aria-labelledby="title-principios">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-badge">03</span>
+            <span>Forma de trabajar</span>
+          </p>
+          <h2 id="title-principios">
+            Criterio técnico<br />
+            en cada <span class="serif-italic">decisión.</span>
+          </h2>
         </div>
-        <a class="contact-button" href="mailto:hola@tudominio.com">
-          <span>Escríbeme</span>
-          <span class="button-arrow" aria-hidden="true">↗</span>
-        </a>
-        <span class="contact-footnote">ME ENCANTARÁ SABER DE TI</span>
+
+        <ol class="principles-list">
+          {
+            principles.map((p) => (
+              <li class="principle-row">
+                <span class="principle-code">{p.code}</span>
+                <div class="principle-body">
+                  <h3>{p.title}</h3>
+                  <p>{p.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="contact-banner" id="contacto" aria-labelledby="title-contacto">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="contact-text">
+          <p class="eyebrow dark">
+            <span class="eyebrow-badge">04</span>
+            <span>Conectemos</span>
+          </p>
+          <h2 id="title-contacto">
+            ¿Hablamos de<br />
+            <span class="serif-italic">tecnología?</span>
+          </h2>
+          <p>
+            Si compartes interés por Jakarta EE, migraciones de sistemas Java o
+            desarrollo con Vue.js 3, puedes encontrarme en mis perfiles profesionales.
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <a
+            class="contact-pill primary"
+            href="https://es.linkedin.com/in/sergiomontesa"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <span class="pill-kicker">Perfil profesional</span>
+              <strong>LinkedIn</strong>
+            </div>
+            <span class="pill-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            class="contact-pill"
+            href="https://x.com/sergiomontesa"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <span class="pill-kicker">Actividad y notas</span>
+              <strong>X (@sergiomontesa)</strong>
+            </div>
+            <span class="pill-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
     </main>
 
     <footer>
-      <a class="monogram footer-mark" href="#inicio">tn<span>.</span></a>
-      <p>© {year} Tu Nombre. Hecho con cariño y un poco de café.</p>
-      <a class="back-top" href="#inicio">Volver arriba ↑</a>
+      <a class="monogram footer-mark" href="#inicio" aria-label="Sergio Montesa, volver arriba">
+        sm<span>.</span>
+      </a>
+      <p>© {year} Sergio Montesa · Desarrollado con Astro.</p>
+      <a class="back-top" href="#inicio">
+        <span>Volver arriba</span>
+        <span aria-hidden="true">↑</span>
+      </a>
     </footer>
   </div>
 </BaseLayout>
 
 <style>
   .page-wrap {
-    width: min(1120px, calc(100% - 64px));
+    width: min(1140px, calc(100% - 56px));
     margin-inline: auto;
   }
 
+  /* Topbar */
   .topbar {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
+    gap: 24px;
     min-height: 82px;
     border-bottom: 1px solid var(--line);
   }
 
   .monogram {
-    width: fit-content;
-    font-size: 1.6rem;
-    font-weight: 850;
-    letter-spacing: -0.11em;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    font-family: var(--font-serif);
+    font-size: 1.95rem;
+    font-style: italic;
+    letter-spacing: -0.04em;
     text-decoration: none;
   }
 
   .monogram span,
   .period {
-    color: var(--orange);
+    color: var(--accent);
   }
 
-  .top-note {
+  .top-status {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
     margin: 0;
     color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
   }
 
   .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #7d9e45;
-    box-shadow: 0 0 0 4px rgb(125 158 69 / 14%);
+    background: var(--forest);
+    box-shadow: 0 0 0 4px rgb(36 76 60 / 14%);
   }
 
   nav {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 30px;
-    font-size: 0.8rem;
+    gap: 22px;
+    font-size: 0.85rem;
+    font-weight: 500;
   }
 
   nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    padding-inline: 4px;
     text-decoration: none;
+    transition: color 160ms ease;
   }
 
-  .nav-link {
-    padding: 11px 16px;
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  .nav-cta {
+    gap: 6px;
+    padding: 8px 16px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    transition: background 180ms ease;
+    background: var(--surface);
+    font-weight: 600;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
   }
 
-  .nav-link:hover {
-    background: white;
+  .nav-cta:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  .hero {
-    display: grid;
-    grid-template-columns: 1.04fr 0.96fr;
-    column-gap: clamp(32px, 7vw, 88px);
-    align-items: center;
-    padding: 77px 0 23px;
-  }
-
-  .hero-copy {
-    padding: 15px 0 32px;
-  }
-
+  /* Typographic helpers */
   .eyebrow {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 0 0 23px;
+    margin: 0 0 20px;
     color: var(--muted);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  .eyebrow > span {
+  .eyebrow-badge {
     display: inline-grid;
-    width: 27px;
-    height: 27px;
     place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding-inline: 6px;
     border: 1px solid var(--line);
-    border-radius: 50%;
+    border-radius: 999px;
     color: var(--ink);
-    font-size: 0.62rem;
-    letter-spacing: 0;
+    font-size: 0.68rem;
   }
 
-  h1,
-  h2,
-  p {
-    margin-top: 0;
-  }
-
-  h1 {
-    margin-bottom: 27px;
-    font-size: clamp(4.5rem, 9.2vw, 8rem);
-    font-weight: 750;
-    letter-spacing: -0.105em;
-    line-height: 0.8;
-  }
-
-  .name {
-    font-family: Georgia, "Times New Roman", serif;
+  .serif-italic {
+    font-family: var(--font-serif);
     font-weight: 400;
     font-style: italic;
-    letter-spacing: -0.09em;
+    letter-spacing: -0.02em;
   }
 
-  .hero-bottom {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 22px;
+  .mono-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
   }
 
-  .intro {
-    max-width: 340px;
-    margin: 0;
+  .mono-tag.muted {
     color: var(--muted);
-    font-size: 0.93rem;
-    line-height: 1.8;
   }
 
-  .round-link {
+  /* Hero */
+  .hero {
     display: grid;
-    flex: 0 0 45px;
-    width: 45px;
-    height: 45px;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    font-size: 1.1rem;
-    text-decoration: none;
-    transition:
-      color 180ms ease,
-      background 180ms ease,
-      transform 180ms ease;
-  }
-
-  .round-link:hover {
-    transform: translateY(3px);
-    border-color: var(--ink);
-    background: var(--ink);
-    color: white;
-  }
-
-  .artwork {
-    position: relative;
-    min-height: 440px;
-    overflow: hidden;
-    isolation: isolate;
-    border-radius: 48% 48% 12px 12px;
-    background: #f5c2a8;
-  }
-
-  .artwork-grain {
-    position: absolute;
-    z-index: 4;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-    inset: 0;
-    opacity: 0.25;
-    pointer-events: none;
-    mix-blend-mode: multiply;
-  }
-
-  .sun {
-    position: absolute;
-    top: 14%;
-    right: 15%;
-    width: 110px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--lime);
-  }
-
-  .arch {
-    position: absolute;
-    right: 16%;
-    bottom: -7%;
-    left: 18%;
-    height: 73%;
-    overflow: hidden;
-    border-radius: 48% 48% 0 0;
-    background: #eb6844;
-  }
-
-  .arch-inner {
-    position: absolute;
-    top: 17%;
-    left: 25%;
-    width: 50%;
-    height: 95%;
-    border-radius: 50% 50% 0 0;
-    background: #b94a36;
-  }
-
-  .flower {
-    position: absolute;
-    z-index: 2;
-    right: 12%;
-    bottom: 8%;
-    width: 82px;
-    height: 82px;
-    transform: rotate(12deg);
-  }
-
-  .flower span {
-    position: absolute;
-    top: 0;
-    left: 31px;
-    width: 21px;
-    height: 38px;
-    transform-origin: 10px 41px;
-    border-radius: 50%;
-    background: #fae3c6;
-  }
-
-  .flower span:nth-child(2) { transform: rotate(90deg); }
-  .flower span:nth-child(3) { transform: rotate(180deg); }
-  .flower span:nth-child(4) { transform: rotate(270deg); }
-
-  .flower i {
-    position: absolute;
-    top: 32px;
-    left: 32px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #84614d;
-  }
-
-  .art-label,
-  .art-index {
-    position: absolute;
-    z-index: 3;
-    font-size: 0.63rem;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-    line-height: 1.5;
-    text-transform: uppercase;
-  }
-
-  .art-label {
-    top: 19%;
-    left: 11%;
-  }
-
-  .art-index {
-    right: 8%;
-    bottom: 5%;
-    writing-mode: vertical-rl;
-  }
-
-  .sparkle {
-    position: absolute;
-    z-index: 2;
-    color: var(--ink);
-  }
-
-  .sparkle-one {
-    top: 40%;
-    left: 14%;
-    font-size: 1.6rem;
-  }
-
-  .sparkle-two {
-    top: 50%;
-    right: 13%;
-    color: #b94a36;
-    font-size: 1rem;
-  }
-
-  .hero-caption {
-    display: flex;
-    grid-column: 1 / -1;
-    justify-content: space-between;
-    padding-top: 24px;
-    color: var(--muted);
-    font-size: 0.61rem;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-  }
-
-  .about {
-    display: grid;
-    grid-template-columns: 0.82fr 1.18fr;
-    gap: clamp(40px, 9vw, 130px);
-    padding: 113px 0 108px;
-    border-top: 1px solid var(--line);
-  }
-
-  .section-heading h2,
-  .contact h2 {
-    margin: 0;
-    font-size: clamp(3rem, 5vw, 4.7rem);
-    font-weight: 700;
-    letter-spacing: -0.09em;
-    line-height: 0.94;
-  }
-
-  h2 em {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
-    letter-spacing: -0.08em;
-  }
-
-  .about-lede {
-    max-width: 500px;
-    margin: 4px 0 13px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-    letter-spacing: -0.04em;
-    line-height: 1.3;
-  }
-
-  .about-copy {
-    max-width: 510px;
-    margin-bottom: 28px;
-    color: var(--muted);
-    font-size: 0.88rem;
-    line-height: 1.8;
-  }
-
-  .interests {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .interest {
-    position: relative;
-    display: flex;
-    min-height: 132px;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 14px;
-    border-radius: 9px;
-  }
-
-  .interest.lime { background: var(--lime); }
-  .interest.lavender { background: var(--lavender); }
-  .interest.orange { background: #f5c2a8; }
-
-  .interest-number {
-    font-size: 0.6rem;
-    font-weight: 700;
-    opacity: 0.65;
-  }
-
-  .interest-name {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.22rem;
-    letter-spacing: -0.05em;
-  }
-
-  .interest-note {
-    max-width: 105px;
-    color: rgb(32 36 31 / 70%);
-    font-size: 0.62rem;
-    line-height: 1.4;
-  }
-
-  .interest-arrow {
-    position: absolute;
-    right: 13px;
-    bottom: 13px;
-    font-size: 0.9rem;
-  }
-
-  .contact {
-    position: relative;
-    display: flex;
-    min-height: 330px;
+    grid-template-columns: 1.08fr 0.92fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    overflow: hidden;
-    padding: 55px clamp(28px, 7vw, 85px);
-    border-radius: 12px;
-    background: var(--ink);
-    color: var(--paper);
+    gap: clamp(32px, 5vw, 68px);
+    padding: clamp(48px, 7vw, 84px) 0 clamp(56px, 8vw, 92px);
   }
 
-  .contact-copy {
-    z-index: 1;
+  .hero-copy h1 {
+    margin: 0 0 24px;
+    font-size: clamp(3.6rem, 7.6vw, 6.2rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
   }
 
-  .contact .eyebrow {
-    color: #b9bdb2;
-  }
-
-  .contact .eyebrow > span {
-    border-color: #555a51;
-    color: var(--paper);
-  }
-
-  .contact h2 {
-    font-size: clamp(3.2rem, 6vw, 5.3rem);
-  }
-
-  .contact-copy > p:last-child {
-    max-width: 350px;
-    margin: 16px 0 0;
-    color: #b9bdb2;
-    font-size: 0.84rem;
+  .hero-lead {
+    max-width: 520px;
+    margin: 0 0 32px;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
     line-height: 1.7;
   }
 
-  .contact-orbit {
-    position: absolute;
-    top: -110px;
-    right: 21%;
-    color: #373c34;
-    font-size: 360px;
-    line-height: 1;
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 700;
   }
 
-  .contact-button {
-    z-index: 1;
+  .hero-actions {
     display: flex;
-    width: 147px;
-    height: 147px;
-    flex: 0 0 147px;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    border-radius: 50%;
-    background: var(--lime);
+    gap: 8px;
+    min-block-size: 46px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--line);
+    background: var(--surface);
     color: var(--ink);
-    font-size: 0.84rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform 200ms ease;
   }
 
-  .contact-button:hover {
-    transform: rotate(-8deg) scale(1.04);
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    background: var(--surface-alt);
   }
 
-  .button-arrow {
-    font-size: 1.25rem;
-  }
-
-  .contact-footnote {
-    position: absolute;
-    right: 22px;
-    bottom: 19px;
-    color: #b9bdb2;
-    font-size: 0.58rem;
-    letter-spacing: 0.15em;
-  }
-
-  footer {
-    display: flex;
-    min-height: 100px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  footer p,
-  .back-top {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.7rem;
-  }
-
-  .footer-mark {
-    font-size: 1.3rem;
-  }
-
-  .back-top {
-    text-decoration: none;
-  }
-
-  @media (min-width: 1400px) {
-    .page-wrap {
-      width: min(1200px, calc(100% - 100px));
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
     }
   }
 
-  @media (max-width: 760px) {
-    .page-wrap {
-      width: min(100% - 40px, 560px);
+  /* Blueprint Visual Card */
+  .blueprint-card {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 18px 40px -28px rgb(20 24 22 / 28%);
+  }
+
+  .blueprint-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(20 24 22 / 4%) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(20 24 22 / 4%) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .blueprint-header,
+  .blueprint-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .blueprint-header {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .blueprint-layers {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 0;
+  }
+
+  .layer-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+
+  .layer-box.highlight {
+    border-color: var(--forest);
+    background: var(--forest-soft);
+  }
+
+  .layer-box.compact {
+    background: var(--surface-alt);
+  }
+
+  .layer-label {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .layer-box strong {
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .layer-meta {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .layer-connector {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-style: normal;
+  }
+
+  .layer-connector span {
+    height: 1px;
+    background: var(--line);
+  }
+
+  .layer-connector em {
+    font-style: normal;
+  }
+
+  .blueprint-footer {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  /* Sections */
+  .section {
+    padding: clamp(64px, 8vw, 100px) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-head {
+    margin-bottom: 40px;
+  }
+
+  .section-head.split {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: end;
+    gap: 32px;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .section-intro {
+    max-width: 420px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* Specialties */
+  .specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .spec-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .spec-card.tone-forest {
+    border-color: rgb(36 76 60 / 22%);
+    background: var(--forest-soft);
+  }
+
+  .spec-card.tone-accent {
+    border-color: rgb(224 83 44 / 25%);
+    background: var(--accent-soft);
+  }
+
+  .spec-card.tone-lime {
+    border-color: rgb(20 24 22 / 12%);
+    background: var(--lime);
+  }
+
+  .spec-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .spec-num {
+    opacity: 0.65;
+  }
+
+  .spec-tag {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 65%);
+  }
+
+  .spec-card h3 {
+    margin: 8px 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .spec-card p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* Stack */
+  .stack-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .stack-panel {
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .stack-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stack-panel-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pill-list li {
+    padding: 7px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  /* Principles */
+  .principles-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .principle-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 24px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .principle-code {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .principle-body h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .principle-body p {
+    max-width: 620px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* Contact Banner */
+  .contact-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+    margin-top: 16px;
+    padding: clamp(36px, 6vw, 68px);
+    border-radius: 20px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .contact-glow {
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(224 83 44 / 32%) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow.dark {
+    color: #b7bdb7;
+  }
+
+  .eyebrow.dark .eyebrow-badge {
+    border-color: #3c433e;
+    color: var(--paper);
+  }
+
+  .contact-text h2 {
+    margin: 0 0 16px;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+  }
+
+  .contact-text > p:last-child {
+    max-width: 440px;
+    margin: 0;
+    color: #c2c7c2;
+    font-size: 0.95rem;
+  }
+
+  .contact-links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-block-size: 68px;
+    padding: 16px 22px;
+    border: 1px solid #353b37;
+    border-radius: 14px;
+    background: #1d221f;
+    color: var(--paper);
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .contact-pill.primary {
+    border-color: var(--lime);
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  .contact-pill:hover {
+    border-color: var(--accent);
+  }
+
+  .contact-pill.primary:hover {
+    border-color: var(--paper);
+    background: var(--surface);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-pill:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .pill-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    opacity: 0.75;
+    text-transform: uppercase;
+  }
+
+  .contact-pill strong {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .pill-arrow {
+    font-size: 1.25rem;
+  }
+
+  /* Footer */
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 96px;
+    padding: 20px 0;
+  }
+
+  footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 36px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-top:hover {
+    color: var(--ink);
+  }
+
+  /* Entrance animation only when user allows motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fadeSlideUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  /* Coarse pointer target size boost */
+  @media (pointer: coarse) {
+    nav a,
+    .back-top {
+      min-block-size: 44px;
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero,
+    .section-head.split,
+    .specialties-grid,
+    .stack-columns,
+    .contact-banner {
+      grid-template-columns: 1fr;
+    }
+
+    .top-status {
+      display: none;
     }
 
     .topbar {
       grid-template-columns: auto 1fr;
-      min-height: 72px;
-    }
-
-    .top-note {
-      display: none;
     }
 
     nav {
-      gap: 15px;
-    }
-
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding-top: 54px;
-    }
-
-    .hero-copy {
-      padding-bottom: 10px;
-    }
-
-    h1 {
-      font-size: clamp(4.7rem, 17vw, 7rem);
-    }
-
-    .artwork {
-      min-height: min(105vw, 410px);
-      border-radius: 46% 46% 10px 10px;
-    }
-
-    .hero-caption {
-      gap: 20px;
-      font-size: 0.54rem;
-    }
-
-    .about {
-      grid-template-columns: 1fr;
-      gap: 36px;
-      padding: 78px 0;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(3.4rem, 12vw, 4.5rem);
-    }
-
-    .contact {
-      min-height: 390px;
-      align-items: flex-start;
-      flex-direction: column;
-      justify-content: center;
-      gap: 25px;
-      padding: 42px 28px 65px;
-    }
-
-    .contact-button {
-      position: absolute;
-      right: 25px;
-      bottom: 38px;
-      width: 110px;
-      height: 110px;
-      min-width: 110px;
-      font-size: 0.76rem;
-    }
-
-    .contact-orbit {
-      top: 8px;
-      right: -25px;
-      font-size: 235px;
-    }
-
-    .contact-footnote {
-      right: auto;
-      left: 28px;
+      justify-content: flex-end;
     }
   }
 
-  @media (max-width: 430px) {
+  @media (max-width: 600px) {
     .page-wrap {
       width: calc(100% - 32px);
     }
 
     nav {
-      gap: 10px;
-      font-size: 0.75rem;
+      gap: 12px;
+      font-size: 0.8rem;
     }
 
-    .nav-link {
-      padding: 9px 12px;
+    .principle-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
     }
 
-    .hero-caption span:last-child {
-      text-align: right;
+    .hero-actions {
+      flex-direction: column;
     }
 
-    .interests {
-      gap: 7px;
-    }
-
-    .interest {
-      min-height: 120px;
-      padding: 11px;
-    }
-
-    .interest-name {
-      font-size: 1.08rem;
-    }
-
-    .interest-note {
-      max-width: 88px;
-      font-size: 0.57rem;
-    }
-
-    footer {
-      flex-wrap: wrap;
-      padding: 22px 0;
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
     }
   }
 </style>
